@@ -33,8 +33,10 @@ class AppServiceProvider extends ServiceProvider
     private function configurarRateLimiting(): void
     {
         // Fuerza bruta: limite por (identificador + IP) y otro global por IP.
+        // El limitador corre antes de la validacion: un 'login' no escalar (p. ej. un arreglo JSON)
+        // no debe provocar un 500; se normaliza a cadena vacia y la validacion responde 422.
         RateLimiter::for('login', fn (Request $request) => [
-            Limit::perMinute(10)->by(Str::lower((string) $request->input('login')).'|'.$request->ip()),
+            Limit::perMinute(10)->by(Str::lower(is_scalar($request->input('login')) ? (string) $request->input('login') : '').'|'.$request->ip()),
             Limit::perMinute(30)->by('ip:'.$request->ip()),
         ]);
 

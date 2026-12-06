@@ -134,6 +134,16 @@ class LoginTest extends TestCase
             ->assertJsonValidationErrors(['login', 'password']);
     }
 
+    public function test_login_no_escalar_responde_422_sin_traza(): void
+    {
+        $this->postJson('/api/v1/auth/login', ['login' => ['admin'], 'password' => 'x'])
+            ->assertStatus(422)
+            ->assertJson(['code' => 'VALIDATION_ERROR'])
+            ->assertJsonValidationErrors(['login'])
+            ->assertJsonMissingPath('trace')
+            ->assertJsonMissingPath('exception');
+    }
+
     public function test_rate_limit_de_login(): void
     {
         for ($i = 0; $i < 10; $i++) {
