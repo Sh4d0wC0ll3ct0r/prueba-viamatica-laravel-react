@@ -1,0 +1,29 @@
+# Documentos privados / enunciado
+Sistema de Gestión de Usuarios_ Laravel & React.js.pdf
+*.pdf
+GUIA_SUSTENTACION.md
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencias y artefactos generados
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Editores / SO / herramientas locales
+.idea/
+.vscode/
+.claude/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+tmp/
