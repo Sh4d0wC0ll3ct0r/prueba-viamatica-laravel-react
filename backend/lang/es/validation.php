@@ -1,0 +1,55 @@
+<?php
+
+// Mensajes de validacion en espanol (solo las reglas usadas por la API).
+return [
+    'after' => 'El campo :attribute debe ser una fecha posterior a :date.',
+    'array' => 'El campo :attribute debe ser un conjunto de datos válido.',
+    'before' => 'El campo :attribute debe ser una fecha anterior a :date.',
+    'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'current_password' => 'La contraseña es incorrecta.',
+    'date' => 'El campo :attribute no es una fecha válida.',
+    'date_format' => 'El campo :attribute debe tener el formato :format.',
+    'email' => 'El campo :attribute debe ser un correo electrónico válido.',
+    'enum' => 'El valor seleccionado para :attribute no es válido.',
+    'exists' => 'El :attribute seleccionado no existe.',
+    'extensions' => 'El campo :attribute debe tener una de estas extensiones: :values.',
+    'file' => 'El campo :attribute debe ser un archivo.',
+    'in' => 'El valor seleccionado para :attribute no es válido.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'file' => 'El archivo :attribute no debe superar :max kilobytes.',
+        'numeric' => 'El campo :attribute no debe ser mayor que :max.',
+        'string' => 'El campo :attribute no debe superar :max caracteres.',
+        'array' => 'El campo :attribute no debe tener más de :max elementos.',
+    ],
+    'mimes' => 'El archivo :attribute debe ser de tipo: :values.',
+    'min' => [
+        'file' => 'El archivo :attribute debe tener al menos :min kilobytes.',
+        'numeric' => 'El campo :attribute debe ser al menos :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+        'array' => 'El campo :attribute debe tener al menos :min elementos.',
+    ],
+    'prohibited' => 'No tiene permiso para modificar el campo :attribute.',
+    'prohibits' => 'El campo :attribute no puede enviarse junto con :other.',
+    'regex' => 'El formato del campo :attribute no es válido.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'required_with' => 'El campo :attribute es obligatorio cuando se envía :values.',
+    'required_without' => 'El campo :attribute es obligatorio cuando no se envía :values.',
+    'size' => [
+        'string' => 'El campo :attribute debe tener :size caracteres.',
+    ],
+    'string' => 'El campo :attribute debe ser texto.',
+    'unique' => 'El valor de :attribute ya está registrado.',
+    'uploaded' => 'No se pudo subir el archivo :attribute.',
+
+    'attributes' => [
+        'nombres' => 'nombres',
+        'apellidos' => 'apellidos',
+        'identificacion' => 'identificación',
+        'fecha_nacimiento' => 'fecha de nacimiento',
+        'user_name' => 'nombre de usuario',
+        'password' => 'contraseña',
+        'email' => 'correo',
+    ],
+];

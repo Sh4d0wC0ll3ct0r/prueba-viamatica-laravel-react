@@ -3,6 +3,7 @@
 namespace App\Services\Importacion;
 
 use App\Exceptions\BusinessRuleException;
+use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
 use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
@@ -106,7 +107,7 @@ class LectorHojaCalculo
     private function normalizarEncabezado(string $h): string
     {
         $h = preg_replace('/^\xEF\xBB\xBF/', '', $h); // BOM
-        $h = strtolower(\Illuminate\Support\Str::ascii(trim($h)));
+        $h = strtolower(Str::ascii(trim($h)));
 
         return trim(preg_replace('/[^a-z0-9]+/', '_', $h), '_');
     }

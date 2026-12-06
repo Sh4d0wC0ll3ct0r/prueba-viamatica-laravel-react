@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Usuario;
 use App\Rules\PasswordRule;
 use App\Rules\UserNameDisponible;
 use App\Rules\UserNameRule;
@@ -15,6 +16,12 @@ use Illuminate\Validation\Rule;
  */
 class CrearUsuarioRequest extends FormRequest
 {
+    /** Autoriza (policy) ANTES de validar: un no-admin recibe 403, no 422. */
+    public function authorize(): bool
+    {
+        return $this->user()->can('create', Usuario::class);
+    }
+
     public function rules(): array
     {
         return [
@@ -30,7 +37,11 @@ class CrearUsuarioRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['id_persona.unique' => 'La persona ya tiene una cuenta asociada.'];
+        return [
+            'id_persona.unique' => 'La persona ya tiene una cuenta asociada.',
+            'id_persona.required_without' => 'Debe indicar una persona existente o los datos de una nueva persona.',
+            'persona.required_without' => 'Debe indicar una persona existente o los datos de una nueva persona.',
+        ];
     }
 
     public function attributes(): array

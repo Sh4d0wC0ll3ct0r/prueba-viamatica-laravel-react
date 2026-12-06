@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -10,7 +11,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * "permisos" se calcula con la policy en el servidor para que el frontend
  * muestre u oculte acciones sin duplicar reglas (el servidor las vuelve a validar).
  *
- * @mixin \App\Models\Usuario
+ * @mixin Usuario
  */
 class UsuarioResource extends JsonResource
 {

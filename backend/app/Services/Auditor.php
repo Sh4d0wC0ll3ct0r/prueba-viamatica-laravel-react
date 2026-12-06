@@ -6,6 +6,7 @@ use App\Enums\EventoAcceso;
 use App\Models\Auditoria;
 use App\Models\AuditoriaAcceso;
 use App\Models\Usuario;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /**
@@ -49,7 +50,7 @@ class Auditor
      *
      * @return array<string, array{antes: mixed, despues: mixed}>
      */
-    public function diff(\Illuminate\Database\Eloquent\Model $modelo): array
+    public function diff(Model $modelo): array
     {
         $cambios = [];
         foreach ($modelo->getChanges() as $campo => $nuevo) {

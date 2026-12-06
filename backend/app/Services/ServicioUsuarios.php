@@ -44,7 +44,7 @@ class ServicioUsuarios
      * Listado paginado con filtros y orden en el servidor. Sin N+1: persona y roles se
      * cargan con eager loading (2 consultas extra en total, no por fila).
      *
-     * @param array<string, mixed> $filtros
+     * @param  array<string, mixed>  $filtros
      */
     public function listar(Usuario $actor, array $filtros): LengthAwarePaginator
     {
@@ -100,7 +100,7 @@ class ServicioUsuarios
     /**
      * Crea persona (o usa una existente sin cuenta) + usuario + rol en una sola transaccion.
      *
-     * @param array<string, mixed> $datos
+     * @param  array<string, mixed>  $datos
      */
     public function crear(array $datos, ?Usuario $actor = null, bool $auditar = true): Usuario
     {
@@ -148,7 +148,7 @@ class ServicioUsuarios
     /**
      * Actualiza los campos ya filtrados por el FormRequest segun lo que el actor puede editar.
      *
-     * @param array<string, mixed> $datos
+     * @param  array<string, mixed>  $datos
      */
     public function actualizar(Usuario $usuario, array $datos, Usuario $actor): Usuario
     {
