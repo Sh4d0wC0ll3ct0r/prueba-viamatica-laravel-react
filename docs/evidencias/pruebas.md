@@ -53,6 +53,7 @@ Login (Tests\Feature\Login)
  ✔ Actividad renueva la ventana de inactividad
  ✔ Token invalido o ausente
  ✔ Validacion del formulario de login
+ ✔ Login no escalar responde 422 sin traza
  ✔ Rate limit de login
 
 Permisos (Tests\Feature\Permisos)
@@ -112,7 +113,7 @@ Usuarios (Tests\Feature\Usuarios)
  ✔ Listado con filtros orden y paginacion en servidor
  ✔ Listado sin consultas n mas 1
 
-OK (80 tests, 305 assertions)
+OK (81 tests, 311 assertions)
 ```
 
 ## Frontend — `npm test` (Vitest)

@@ -129,7 +129,7 @@ en `backend/storage/logs/laravel.log` (`grep -A3 restablecer backend/storage/log
 ## 3. Pruebas automatizadas y evidencias
 
 ```bash
-cd backend  && php artisan test                 # 80 pruebas / 305 aserciones (usa gestion_usuarios_test)
+cd backend  && php artisan test                 # 81 pruebas / 311 aserciones (usa gestion_usuarios_test)
 cd backend  && php artisan test --group=concurrencia   # solo concurrencia real (procesos paralelos)
 cd frontend && npm test && npm run lint && npm run build
 ```
@@ -152,6 +152,7 @@ Evidencias en [`docs/evidencias/`](docs/evidencias/):
 - [`pruebas.md`](docs/evidencias/pruebas.md) — salida completa de PHPUnit (testdox) y Vitest.
 - [`explain.md`](docs/evidencias/explain.md) — `EXPLAIN (ANALYZE, BUFFERS)` con y sin índices sobre ~60k usuarios / ~600k eventos.
 - [`capturas/`](docs/evidencias/capturas/) — pantallas reales obtenidas con un recorrido E2E en Chrome headless.
+- [`seguridad/`](docs/evidencias/seguridad/) — informe de pruebas de penetración automatizadas sobre el entorno local (versión redactada), con el estado de cada hallazgo; el único defecto de código encontrado está corregido y cubierto por una prueba.
 
 Regenerar las evidencias de rendimiento (en una base aparte, tarda unos minutos):
 
