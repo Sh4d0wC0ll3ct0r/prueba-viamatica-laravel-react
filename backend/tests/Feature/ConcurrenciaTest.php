@@ -7,6 +7,7 @@ use App\Models\Usuario;
 use Database\Seeders\RolesYMenuSeeder;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
@@ -14,9 +15,8 @@ use Tests\TestCase;
  * Concurrencia REAL: N procesos PHP independientes (cada uno con su propia conexion a
  * PostgreSQL) ejecutan la misma operacion en el mismo instante. No se usa RefreshDatabase
  * porque sus transacciones no serian visibles para los otros procesos.
- *
- * @group concurrencia
  */
+#[Group('concurrencia')]
 class ConcurrenciaTest extends TestCase
 {
     use DatabaseTruncation;
